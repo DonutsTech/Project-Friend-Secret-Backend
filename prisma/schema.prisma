@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String?  @unique
+  createdAt DateTime @default(now())
+  role      String   @default("user")
+
+  preference ChocolatePreference?
+
+  gaveTo    SecretFriend? @relation("Giver")
+  receivedBy SecretFriend? @relation("Receiver")
+}
+
+model ChocolatePreference {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+
+  likesChocolate String
+  likesNoChocolate String
+  notes     String?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SecretFriend {
+  id         String   @id @default(uuid())
+
+  giverId    String   @unique
+  receiverId String   @unique
+
+  giver      User     @relation("Giver", fields: [giverId], references: [id])
+  receiver   User     @relation("Receiver", fields: [receiverId], references: [id])
+
+  createdAt  DateTime @default(now())
+
+  @@unique([giverId, receiverId])
+}
