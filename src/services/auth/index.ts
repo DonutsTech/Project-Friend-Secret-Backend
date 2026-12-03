@@ -73,7 +73,7 @@ class AuthService {
         throw new CustomError('User not found', StatusCodes.NOT_FOUND);
       }
 
-      if (password !== 'Mocidade2026') {
+      if (password !== user.password) {
         throw new CustomError('Invalid password', StatusCodes.UNAUTHORIZED);
       }
 

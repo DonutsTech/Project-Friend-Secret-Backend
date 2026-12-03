@@ -48,6 +48,7 @@ async function UserAdmin() {
           name: "Admin",
           email: "admin@example.com",
           role: "ADMIN",
+          password: "Educar*2026"
         }
       });
 

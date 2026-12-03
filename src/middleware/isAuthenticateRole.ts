@@ -7,7 +7,7 @@ export async function isAuthenticateRole(req: Request, res: Response, next: Next
       throw new CustomError('Unauthorized', 401);
     }
 
-    if (req.user.role !== 'admin') {
+    if (req.user.role !== 'ADMIN') {
       throw new CustomError('Forbidden', 403);
     }
 

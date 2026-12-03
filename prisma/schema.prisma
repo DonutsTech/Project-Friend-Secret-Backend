@@ -16,6 +16,7 @@ model User {
   id        String   @id @default(uuid())
   name      String
   email     String?  @unique
+  password  String   @default("Mocidade2026")
   createdAt DateTime @default(now())
   role      String   @default("user")
 

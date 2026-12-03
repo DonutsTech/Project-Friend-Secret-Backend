@@ -40,6 +40,16 @@ class SecretFriendModel {
       throw { message: 'Failed to update secret friend', error };
     }
   }
+
+  async delete(id: string) {
+    try {
+      return await prisma.secretFriend.delete({
+        where: { id },
+      });
+    } catch (error) {
+      throw { message: 'Failed to delete secret friend', error };
+    }
+  }
 }
 
 export const secretFriendModel = new SecretFriendModel();

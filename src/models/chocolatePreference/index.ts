@@ -40,6 +40,16 @@ class ChocolatePreferenceModel {
       throw { message: 'Failed to update chocolate preference', error };
     }
   }
+
+  async delete(id: string) {
+    try {
+      return await prisma.chocolatePreference.delete({
+        where: { id },
+      });
+    } catch (error) {
+      throw { message: 'Failed to delete chocolate preference', error };
+    }
+  }
 }
 
 export const chocolatePreferenceModel = new ChocolatePreferenceModel();

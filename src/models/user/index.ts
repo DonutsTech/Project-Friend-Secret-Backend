@@ -5,7 +5,7 @@ class UserModel {
   async create(data: Prisma.UserCreateArgs) {
     try {
       return await prisma.user.create(
-        data
+        data,
       );
     } catch (error) {
       throw { message: 'Failed to create user', error };
@@ -18,7 +18,17 @@ class UserModel {
         where,
         include: {
           preference: true,
-          gaveTo: true,
+          gaveTo: {
+            include: {
+              receiver: {
+                select: {
+                  id: true,
+                  name: true,
+                  preference: true,
+                }
+              }
+            }
+          },
           receivedBy: true,
         }
       });
@@ -32,7 +42,17 @@ class UserModel {
       return await prisma.user.findMany({
         include: {
           preference: true,
-          gaveTo: true,
+          gaveTo: {
+            include: {
+              receiver: {
+                select: {
+                  id: true,
+                  name: true,
+                  email: true,
+                }
+              }
+            }
+          },
           receivedBy: true,
         }
       });
@@ -58,6 +78,16 @@ class UserModel {
       return count > 0;
     } catch (error) {
       throw { message: 'Failed to check if users exist', error };
+    }
+  }
+
+  async delete(id: string) {
+    try {
+      return await prisma.user.delete({
+        where: { id },
+      });
+    } catch (error) {
+      throw { message: 'Failed to delete user', error };
     }
   }
 }

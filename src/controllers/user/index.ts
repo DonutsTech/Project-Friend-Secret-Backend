@@ -26,6 +26,21 @@ class UserController {
       next(error);
     }
   }
+
+  async delete(request: Request, response: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = request.params;
+
+      if (!id || Array.isArray(id)) {
+        throw new Error('User ID is required');
+      }
+
+      await userService.deleteUser(id);
+      response.status(200).json({ message: 'User deleted successfully' });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 
 export const userController = new UserController();

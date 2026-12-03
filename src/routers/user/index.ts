@@ -7,6 +7,7 @@ class UserRouter {
   public static create(router: Router): void {
     router.get("/users", isAuthenticateToken, isAuthenticateRole, userController.getAll);
     router.put("/users/:id", isAuthenticateToken, isAuthenticateRole, userController.update);
+    router.delete("/users/:id", isAuthenticateToken, isAuthenticateRole, userController.delete);
   }
 }
 
